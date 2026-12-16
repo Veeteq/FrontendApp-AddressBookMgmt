@@ -1,1 +1,31 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-brand-dark: #28282b;
+  --color-brand-background: #202124;
+  --color-brand-orange: #ff5733;
+
+  /* Content surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fa;
+
+  /* Text */
+  --color-text-primary: #252525;
+  --color-text-secondary: #6b7280;
+
+  /* Borders */
+  --color-border: #e5e7eb;
+
+  /* Compact typography */
+  --text-compact: 0.8125rem;
+  --text-compact-sm: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-background text-compact;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+  }
+}

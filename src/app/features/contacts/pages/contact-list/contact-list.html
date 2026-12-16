@@ -1,0 +1,98 @@
+<section class="mx-auto max-w-7xl px-4 py-5">
+
+  <!-- Page heading -->
+  <div class="mb-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-lg font-semibold text-white">Contacts</h1>
+      <p class="mt-0.5 text-xs text-gray-400">
+        Manage your address book
+      </p>
+    </div>
+
+    <a class="rounded bg-brand-orange px-3 py-1.5 text-compact font-medium text-white hover:brightness-110"
+      routerLink="/contacts/new">
+      + Add Contact
+    </a>
+  </div>
+
+  <!-- Main content -->
+  <div class="overflow-hidden rounded-md border border-border bg-surface shadow-sm">
+
+    <!-- Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border p-3">
+
+      <div class="flex items-center gap-2">
+        <label for="contact-search" class="text-xs font-medium text-text-secondary">Search</label>
+        <input class="h-8 w-64 rounded border border-gray-300 bg-white px-2.5 text-compact text-text-primary outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
+          id="contact-search"
+          type="search"
+          placeholder="Search contacts..."/>
+      </div>
+
+      <span class="text-xs text-text-secondary">
+        0 contacts
+      </span>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-compact">
+
+        <thead class="bg-gray-100 text-xs text-gray-600">
+          <tr class="border-b border-gray-300">
+            <th scope="col" class="px-3 py-2 font-semibold">ID</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Type</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Display Name</th>
+            <th scope="col" class="px-3 py-2 font-semibold">City</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Postal Code</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Country</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Tags</th>
+            <th scope="col" class="px-3 py-2 text-right font-semibold">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Empty state -->
+          <tr>
+            <td class="px-4 py-12 text-center text-compact text-gray-500"
+              colspan="8">
+              No contacts to display.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-gray-50 px-3 py-2">
+      <div class="flex items-center gap-2 text-xs text-text-secondary">
+        <span>Rows per page</span>
+
+        <select class="h-7 rounded border border-gray-300 bg-white px-2 text-xs"
+          aria-label="Rows per page">
+          <option>10</option>
+          <option selected>25</option>
+          <option>50</option>
+          <option>100</option>
+        </select>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-text-secondary">
+        <span>Page 1 of 1</span>
+
+        <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+          type="button"
+          disabled>
+          Previous
+        </button>
+
+        <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+          type="button"
+          disabled>
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

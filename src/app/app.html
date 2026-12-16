@@ -1,16 +1,7 @@
-<div class="min-h-screen bg-brand-background p-6">
+<div class="min-h-screen bg-brand-background">
+  <app-header />
 
-  <div class="rounded-md bg-surface p-4 shadow-sm">
-
-    <h1 class="mb-2 text-lg font-semibold text-text-primary">Address Book Management</h1>
-
-    <p class="mb-4 text-compact text-text-secondary">Angular 21 + Tailwind CSS</p>
-
-    <button class="rounded bg-brand-orange px-3 py-2 text-compact font-medium text-white hover:brightness-110 transition-colors"
-      type="button">
-      Test Button
-    </button>
-
-  </div>
-
+  <main id="main-content">
+    <router-outlet />
+  </main>
 </div>

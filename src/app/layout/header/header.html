@@ -1,0 +1,25 @@
+<header class="border-b border-white/10 bg-brand-dark text-white">
+  <nav class="mx-auto flex min-h-12 max-w-7xl items-center gap-6 px-4"
+    aria-label="Main navigation">
+    <!-- Application identity -->
+    <a class="shrink-0 text-sm font-semibold tracking-wide text-white"
+      routerLink="/">
+      Address Book
+    </a>
+
+    <!-- Navigation -->
+    <div class="flex items-center gap-1 text-compact">
+      <a class="rounded px-3 py-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+        routerLink="/contacts"
+        routerLinkActive="bg-white/10 text-white">
+        Contacts
+      </a>
+
+      <a class="rounded px-3 py-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+        routerLink="/contacts/new"
+        routerLinkActive="bg-white/10 text-white">
+        Add Contact
+      </a>
+    </div>
+  </nav>
+</header>

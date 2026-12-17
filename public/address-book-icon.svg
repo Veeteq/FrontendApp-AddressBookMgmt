@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-labelledby="title desc">
+<title id="title">Address Book Management</title>
+<desc id="desc">Charcoal address book icon with white contact silhouettes and an orange sweep, followed by the app name.</desc>
+<defs>
+  <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#343438"/>
+    <stop offset="1" stop-color="#202124"/>
+  </linearGradient>
+</defs>
+<!-- Address book symbol -->
+<rect x="8" y="12" width="126" height="126" rx="25" fill="url(#book)"/>
+<rect x="0" y="34" width="20" height="13" rx="6.5" fill="#ff5733"/>
+<rect x="0" y="62" width="20" height="13" rx="6.5" fill="#ff5733"/>
+<rect x="0" y="90" width="20" height="13" rx="6.5" fill="#ff5733"/>
+<!-- People -->
+<circle cx="70" cy="51" r="15" fill="#fff"/>
+<circle cx="43" cy="63" r="10" fill="#fff"/>
+<circle cx="97" cy="63" r="10" fill="#fff"/>
+<path d="M43 101V88c0-15 12-27 27-27s27 12 27 27v13z" fill="#fff"/>
+<path d="M26 94V83c0-9 7-16 16-16 4 0 8 1 11 4-7 6-11 15-11 25v6H26z" fill="#fff" opacity=".92"/>
+<path d="M97 71c9 0 16 7 16 16v15H99v-9c0-8-3-15-8-20 2-1 4-2 6-2z" fill="#fff" opacity=".92"/>
+<!-- Orange brand sweep -->
+<path d="M20 111C55 129 111 101 119 48C135 87 95 126 47 130C35 131 25 125 20 111Z" fill="#ff5733"/>
+</svg>

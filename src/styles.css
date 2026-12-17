@@ -25,7 +25,14 @@
 @layer base {
   body {
     @apply bg-brand-background text-compact;
-    font-family: Arial, Helvetica, sans-serif;
+    /*font-family: Arial, Helvetica, sans-serif;*/
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; /* opcjonalne poprawki czytelności znaków */
     margin: 0;
+  }
+
+  /* Kluczowe w tabelach CRUD – cyfry mają tę samą szerokość i nie „skaczą” */
+  table, .numeric {
+    font-variant-numeric: tabular-nums;
   }
 }

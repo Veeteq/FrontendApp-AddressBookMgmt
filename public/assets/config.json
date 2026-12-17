@@ -1,0 +1,6 @@
+{
+  "api": {
+    "addressbookUrl": "/api/addressbook",
+    "postalcodesUrl": "/api/postal-codes"
+  }
+}

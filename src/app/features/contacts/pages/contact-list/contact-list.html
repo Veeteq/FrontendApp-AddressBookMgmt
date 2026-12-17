@@ -20,7 +20,6 @@
 
     <!-- Toolbar -->
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border p-3">
-
       <div class="flex items-center gap-2">
         <label for="contact-search" class="text-xs font-medium text-text-secondary">Search</label>
         <input class="h-8 w-64 rounded border border-gray-300 bg-white px-2.5 text-compact text-text-primary outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
@@ -28,10 +27,7 @@
           type="search"
           placeholder="Search contacts..."/>
       </div>
-
-      <span class="text-xs text-text-secondary">
-        0 contacts
-      </span>
+      <span class="text-xs text-text-secondary">{{ totalItems() }} contacts</span>
     </div>
 
     <!-- Table -->
@@ -40,9 +36,23 @@
 
         <thead class="bg-gray-100 text-xs text-gray-600">
           <tr class="border-b border-gray-300">
-            <th scope="col" class="px-3 py-2 font-semibold">ID</th>
+            <th scope="col" class="px-3 py-2 font-semibold">
+              <button type="button" class="flex items-center gap-1 hover:text-brand-orangedisabled:cursor-not-allowed" (click)="sortBy('id')" [disabled]="loading()" [attr.aria-sort]="null">
+              ID
+              @if (sortColumn() === 'id') {
+                <span aria-hidden="true">{{ sortDirection() === 'ASC' ? '▲' : '▼' }}</span>
+              }
+              </button>
+            </th>
             <th scope="col" class="px-3 py-2 font-semibold">Type</th>
-            <th scope="col" class="px-3 py-2 font-semibold">Display Name</th>
+            <th scope="col" class="px-3 py-2 font-semibold">
+              <button type="button" class="flex items-center gap-1 hover:text-brand-orangedisabled:cursor-not-allowed" (click)="sortBy('displayName')" [disabled]="loading()" [attr.aria-sort]="null">
+              Display Name
+              @if (sortColumn() === 'displayName') {
+                <span aria-hidden="true">{{ sortDirection() === 'ASC' ? '▲' : '▼' }}</span>
+              }
+              </button>
+            </th>
             <th scope="col" class="px-3 py-2 font-semibold">City</th>
             <th scope="col" class="px-3 py-2 font-semibold">Postal Code</th>
             <th scope="col" class="px-3 py-2 font-semibold">Country</th>
@@ -50,17 +60,41 @@
             <th scope="col" class="px-3 py-2 text-right font-semibold">Actions</th>
           </tr>
         </thead>
-
-        <tbody>
-          <!-- Empty state -->
-          <tr>
-            <td class="px-4 py-12 text-center text-compact text-gray-500"
-              colspan="8">
-              No contacts to display.
-            </td>
-          </tr>
+        
+        <tbody class="divide-y divide-gray-200">
+          @if (loading()) {
+            <tr>
+              <td colspan="8" class="px-4 py-10 text-center text-gray-500">Loading contacts...</td>
+            </tr>
+          } @else if (error()) {
+            <tr>
+              <td colspan="8" class="px-4 py-10 text-center text-red-600">{{ error() }}</td>
+            </tr>
+          } @else if (contacts().length === 0) {
+            <tr>
+              <td colspan="8" class="px-4 py-10 text-center text-gray-500">No contacts found.</td>
+            </tr>
+          } @else {
+            @for (contact of contacts(); track contact.id) {
+              <tr class="hover:bg-orange-50/40">
+                <td class="px-3 py-1.5">{{ contact.id }}</td>
+                <td class="px-3 py-1.5">{{ contact.contactType }}</td>
+                <td class="px-3 py-1.5 font-medium text-gray-800">{{ contact.displayName }}</td>
+                <td class="px-3 py-1.5">{{ contact.address?.city }}</td>
+                <td class="px-3 py-1.5">{{ contact.address?.postcode }}</td>
+                <td class="px-3 py-1.5">{{ contact.address?.country }}</td>
+                <td class="px-3 py-1.5">
+                  @for (tag of contact.tags ?? []; track tag) {
+                    <span class="mr-1 inline-block rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600">{{ tag }}</span>
+                  }
+                </td>
+                <td class="px-3 py-1.5 text-right">
+                  <span class="text-xs text-gray-400">Actions pending</span>
+                </td>
+              </tr>
+            }
+          }
         </tbody>
-
       </table>
     </div>
 
@@ -69,27 +103,43 @@
       <div class="flex items-center gap-2 text-xs text-text-secondary">
         <span>Rows per page</span>
 
+        <!--
+    <select
+      id="page-size"
+      [value]="pageSize()"
+      [disabled]="loading()"
+      (change)="changePageSize($event)"
+      class="h-7 rounded border border-gray-300 bg-white
+             px-2 text-xs disabled:opacity-50"
+    >        
+        -->
         <select class="h-7 rounded border border-gray-300 bg-white px-2 text-xs"
-          aria-label="Rows per page">
+          id="page-size"
+          aria-label="Rows per page"
+          [value]="pageSize()"
+          [disabled]="loading()"
+          (change)="changePageSize($event)">
           <option>10</option>
-          <option selected>25</option>
+          <option>25</option>
           <option>50</option>
           <option>100</option>
         </select>
       </div>
 
       <div class="flex items-center gap-3 text-xs text-text-secondary">
-        <span>Page 1 of 1</span>
+        <span>Page {{ currentPage() + 1 }} of {{ totalPages() || 1 }}</span>
 
         <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
-          disabled>
+          (click)="previousPage()"
+          [disabled]="loading() || currentPage() === 0">
           Previous
         </button>
 
         <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
-          disabled>
+          (click)="nextPage()"
+          [disabled]="loading() || currentPage() >= totalPages() - 1">
           Next
         </button>
       </div>

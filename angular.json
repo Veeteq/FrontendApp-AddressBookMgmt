@@ -48,6 +48,11 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "local": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -55,11 +60,16 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
+            "local": {
+              "buildTarget": "address-book-management:build:local",
+              "proxyConfig": "proxy.local.conf.json"
+            },
             "production": {
               "buildTarget": "address-book-management:build:production"
             },
             "development": {
-              "buildTarget": "address-book-management:build:development"
+              "buildTarget": "address-book-management:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

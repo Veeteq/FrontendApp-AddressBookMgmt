@@ -25,7 +25,8 @@
         <input class="h-8 w-64 rounded border border-gray-300 bg-white px-2.5 text-compact text-text-primary outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
           id="contact-search"
           type="search"
-          placeholder="Search contacts..."/>
+          placeholder="Search contacts..."
+          (input)="onSearchInput($event)"/>
       </div>
       <span class="text-xs text-text-secondary">{{ totalItems() }} contacts</span>
     </div>
@@ -102,22 +103,11 @@
     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-gray-50 px-3 py-2">
       <div class="flex items-center gap-2 text-xs text-text-secondary">
         <span>Rows per page</span>
-
-        <!--
-    <select
-      id="page-size"
-      [value]="pageSize()"
-      [disabled]="loading()"
-      (change)="changePageSize($event)"
-      class="h-7 rounded border border-gray-300 bg-white
-             px-2 text-xs disabled:opacity-50"
-    >        
-        -->
         <select class="h-7 rounded border border-gray-300 bg-white px-2 text-xs"
           id="page-size"
           aria-label="Rows per page"
           [value]="pageSize()"
-          [disabled]="loading()"
+          [disabled]="loading() || searching() || !!searchText()"
           (change)="changePageSize($event)">
           <option>10</option>
           <option>25</option>
@@ -127,19 +117,23 @@
       </div>
 
       <div class="flex items-center gap-3 text-xs text-text-secondary">
-        <span>Page {{ currentPage() + 1 }} of {{ totalPages() || 1 }}</span>
+        @if (searchText()) {
+          <span>{{ totalItems() }} matching contacts</span>
+        } @else {
+          <span>Page {{ currentPage() + 1 }} of {{ totalPages() || 1 }}</span>
+        }
 
         <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
           (click)="previousPage()"
-          [disabled]="loading() || currentPage() === 0">
+          [disabled]="previousPageDisabled()">
           Previous
         </button>
 
         <button class="rounded border border-gray-300 px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
           (click)="nextPage()"
-          [disabled]="loading() || currentPage() >= totalPages() - 1">
+          [disabled]="nextPageDisabled()">
           Next
         </button>
       </div>

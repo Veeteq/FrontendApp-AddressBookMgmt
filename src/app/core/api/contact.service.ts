@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { ContactItem } from "../../features/contacts/model/contact.model";
 import { ContactsResponse } from "../../features/contacts/model/contacts-response.model";
 import { ConfigService } from "../config.service";
 
@@ -12,14 +13,13 @@ export interface ContactPageRequest {
 }
 
 @Injectable({
-  providedIn: "root"
+  providedIn: 'root',
 })
 export class ContactService {
   private readonly http = inject(HttpClient);
   private readonly config = inject(ConfigService);
 
-  private readonly contactsUrl =
-    `${this.config.addressbookApiUrl}/contacts`;
+  private readonly contactsUrl = `${this.config.addressbookApiUrl}/contacts`;
 
   getContacts(request: ContactPageRequest): Observable<ContactsResponse> {
     let params = new HttpParams()
@@ -34,9 +34,13 @@ export class ContactService {
       params = params.set('orderDirection', request.orderDirection);
     }
 
-    return this.http.get<ContactsResponse>(
-      this.contactsUrl,
-      { params },
-    );
+    return this.http.get<ContactsResponse>(this.contactsUrl, { params });
+  }
+
+  searchContacts(searchText: string): Observable<ContactItem[]> {
+    let params = new HttpParams()
+    .set('searchText', searchText);
+
+    return this.http.get<ContactItem[]>(`${this.contactsUrl}/search`, { params });
   }
 }

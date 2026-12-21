@@ -37,9 +37,12 @@ export class ContactService {
     return this.http.get<ContactsResponse>(this.contactsUrl, { params });
   }
 
+  getContact(id: number): Observable<ContactItem> {
+    return this.http.get<ContactItem>(`${this.contactsUrl}/${id}`);
+  }
+
   searchContacts(searchText: string): Observable<ContactItem[]> {
-    let params = new HttpParams()
-    .set('searchText', searchText);
+    let params = new HttpParams().set('searchText', searchText);
 
     return this.http.get<ContactItem[]>(`${this.contactsUrl}/search`, { params });
   }

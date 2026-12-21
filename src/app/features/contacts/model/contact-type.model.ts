@@ -1,0 +1,1 @@
+export type ContactType = 'PERSON' | 'COMPANY';

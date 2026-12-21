@@ -1,0 +1,90 @@
+<section class="mx-auto max-w-7xl px-4 py-5">
+  <!-- Page header -->
+  <div class="mb-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-lg font-semibold text-white">Contact Details</h1>
+      <p class="mt-0.5 text-xs text-gray-400">View contact information</p>
+    </div>
+    <a class="rounded border border-white/20 px-3 py-1.5 text-compact text-gray-200 hover:bg-white/10"
+      routerLink="/contacts">
+      Back to Contacts
+    </a>
+  </div>
+  @if (loading()) {
+    <div class="rounded-md bg-white p-6 text-center text-compact text-gray-500">Loading contact...</div>
+  } @else if (error()) {
+    <div class="rounded-md border border-red-200 bg-red-50 p-4 text-compact text-red-700"
+      role="alert">
+      {{ error() }}
+    </div>
+  } @else if (contact(); as item) {
+    <!-- Contact identity -->
+    <div class="mb-3 rounded-md border border-border bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-text-primary">{{ item.displayName }}</h2>
+          <p class="mt-1 text-xs text-text-secondary">{{ item.contactType === 'PERSON' ? 'Person' : 'Company' }} · ID: {{ item.id }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <!-- General information -->
+      <div class="rounded-md border border-border bg-white p-4 shadow-sm">
+        <h3 class="mb-3 border-b border-border pb-2 text-compact font-semibold text-text-primary">General Information</h3>
+        <dl class="grid grid-cols-[120px_1fr] gap-x-3 gap-y-2 text-compact">
+
+          @if (item.contactType === 'PERSON') {
+            <dt class="text-text-secondary">First name</dt>
+            <dd class="text-text-primary">{{ item.firstName }}</dd>
+
+            <dt class="text-text-secondary">Last name</dt>
+            <dd class="text-text-primary">{{ item.lastName }}</dd>
+          }
+
+          @if (item.contactType === 'COMPANY') {
+            <dt class="text-text-secondary">Company name</dt>
+            <dd class="text-text-primary">{{ item.companyName }}</dd>
+
+            <dt class="text-text-secondary">Tax ID</dt>
+            <dd class="text-text-primary">{{ item.taxId || '—' }}</dd>
+          }
+
+          <dt class="text-text-secondary">Bank account</dt>
+          <dd class="break-all text-text-primary">{{ item.bankAccountNumber || '—' }}</dd>
+        </dl>
+      </div>
+
+      <!-- Address -->
+      <div class="rounded-md border border-border bg-white p-4 shadow-sm">
+
+        <h3 class="mb-3 border-b border-border pb-2 text-compact font-semibold text-text-primary">Address</h3>
+        <dl class="grid grid-cols-[120px_1fr] gap-x-3 gap-y-2 text-compact">
+          <dt class="text-text-secondary">Country</dt>
+          <dd class="text-text-primary">{{ item.address?.country || '—' }}</dd>
+
+          <dt class="text-text-secondary">Postal code</dt>
+          <dd class="text-text-primary">{{ item.address?.postcode || '—' }}</dd>
+
+          <dt class="text-text-secondary">City</dt>
+          <dd class="text-text-primary">{{ item.address?.city || '—' }}</dd>
+
+          <dt class="text-text-secondary">Street</dt>
+          <dd class="text-text-primary">{{ item.address?.street || '—' }}</dd>
+        </dl>
+      </div>
+
+      <!-- Tags -->
+      <div class="rounded-md border border-border bg-white p-4 shadow-sm lg:col-span-2">
+        <h3 class="mb-3 border-b border-border pb-2 text-compact font-semibold text-text-primary">Tags</h3>
+        <div class="flex flex-wrap gap-1.5">
+          @for (tag of item.tags ?? []; track $index) {
+            <span class="rounded bg-gray-100 px-2 py-1 text-xs text-gray-700">{{ tag }}</span>
+          } @empty {
+            <span class="text-compact text-gray-400">No tags assigned.</span>
+          }
+        </div>
+      </div>
+    </div>    
+  }
+</section>

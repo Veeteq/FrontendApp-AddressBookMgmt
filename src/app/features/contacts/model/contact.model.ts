@@ -1,4 +1,4 @@
-export type ContactType = 'person' | 'company';
+export type ContactType = 'PERSON' | 'COMPANY';
 
 export interface Address {
   country: string;
@@ -18,13 +18,13 @@ export interface Contact {
 }
 
 export interface PersonContact extends Contact {
-  contactType: 'person';
+  contactType: 'PERSON';
   firstName: string;
   lastName: string;
 }
 
 export interface CompanyContact extends Contact {
-  contactType: 'company';
+  contactType: 'COMPANY';
   companyName: string;
   taxId?: string;
 }

@@ -37,8 +37,6 @@ export class ContactDetail implements OnInit {
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe({
       next: (contact) => {
-        console.log("id: " + id);
-        console.log(contact);
         this.contact.set(contact);
         this.loading.set(false);
       },

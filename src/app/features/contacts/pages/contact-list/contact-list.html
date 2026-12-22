@@ -102,6 +102,12 @@
                     [attr.aria-label]="'Edit details for ' + (contact.displayName || 'contact')">
                     Edit
                   </a>
+                  <button class="inline-flex items-center rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:border-red-400 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                    type="button"
+                    (click)="openDeleteConfirmation(contact, $event)"
+                    [attr.aria-label]="'Delete ' + (contact.displayName || 'contact')">
+                    Delete
+                  </button>
                 </td>
               </tr>
             }
@@ -151,3 +157,12 @@
     </div>
   </div>
 </section>
+
+@if (contactToDelete(); as contact) {
+  <app-delete-confirmation
+    [contactName]="contact.displayName || 'this contact'"
+    [deleting]="deleting()"
+    [error]="deleteError()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"/>
+}

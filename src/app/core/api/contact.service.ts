@@ -4,6 +4,7 @@ import { Observable } from "rxjs";
 import { ContactItem } from "../../features/contacts/model/contact.model";
 import { ContactsResponse } from "../../features/contacts/model/contacts-response.model";
 import { ConfigService } from "../config.service";
+import { CreateContactRequest, UpdateContactRequest } from "./contact-request.model";
 
 export interface ContactPageRequest {
   pageNumber: number;
@@ -45,5 +46,17 @@ export class ContactService {
     let params = new HttpParams().set('searchText', searchText);
 
     return this.http.get<ContactItem[]>(`${this.contactsUrl}/search`, { params });
+  }
+
+  create(request: CreateContactRequest): Observable<ContactItem> {
+    return this.http.post<ContactItem>(`${this.contactsUrl}`, request);
+  }
+
+  update(id: number, request: UpdateContactRequest): Observable<ContactItem> {
+    return this.http.put<ContactItem>(`${this.contactsUrl}/${id}`, request);
+  }
+
+  delete(id: number): Observable<any> {
+    return this.http.delete<ContactItem>(`${this.contactsUrl}/${id}`);
   }
 }

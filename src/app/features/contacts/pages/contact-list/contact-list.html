@@ -4,9 +4,7 @@
   <div class="mb-4 flex items-center justify-between">
     <div>
       <h1 class="text-lg font-semibold text-white">Contacts</h1>
-      <p class="mt-0.5 text-xs text-gray-400">
-        Manage your address book
-      </p>
+      <p class="mt-0.5 text-xs text-gray-400">Manage your address book</p>
     </div>
 
     <a class="rounded bg-brand-orange px-3 py-1.5 text-compact font-medium text-white hover:brightness-110"
@@ -37,8 +35,10 @@
 
         <thead class="bg-gray-100 text-xs text-gray-600">
           <tr class="border-b border-gray-300">
-            <th scope="col" class="px-3 py-2 font-semibold">
-              <button type="button" class="flex items-center gap-1 hover:text-brand-orangedisabled:cursor-not-allowed" (click)="sortBy('id')" [disabled]="loading()" [attr.aria-sort]="null">
+            <th scope="col" class="px-3 py-2 font-semibold" [attr.aria-sort]="sortColumn() === 'id' ? (sortDirection() === 'ASC' ? 'ascending' : 'descending') : null">
+              <button type="button" class="flex items-center gap-1 hover:text-brand-orange disabled:cursor-not-allowed" 
+              (click)="sortBy('id')" 
+              [disabled]="loading() || searching() || !!searchText()">
               ID
               @if (sortColumn() === 'id') {
                 <span aria-hidden="true">{{ sortDirection() === 'ASC' ? '▲' : '▼' }}</span>
@@ -46,8 +46,10 @@
               </button>
             </th>
             <th scope="col" class="px-3 py-2 font-semibold">Type</th>
-            <th scope="col" class="px-3 py-2 font-semibold">
-              <button type="button" class="flex items-center gap-1 hover:text-brand-orangedisabled:cursor-not-allowed" (click)="sortBy('displayName')" [disabled]="loading()" [attr.aria-sort]="null">
+            <th scope="col" class="px-3 py-2 font-semibold" [attr.aria-sort]="sortColumn() === 'displayName' ? (sortDirection() === 'ASC' ? 'ascending' : 'descending') : null">
+              <button type="button" class="flex items-center gap-1 hover:text-brand-orange disabled:cursor-not-allowed" 
+              (click)="sortBy('displayName')" 
+              [disabled]="loading() || searching() || !!searchText()">
               Display Name
               @if (sortColumn() === 'displayName') {
                 <span aria-hidden="true">{{ sortDirection() === 'ASC' ? '▲' : '▼' }}</span>
@@ -94,6 +96,11 @@
                     [routerLink]="['/contacts', contact.id]"
                     [attr.aria-label]="'View details for ' + (contact.displayName || 'contact')">
                     View
+                  </a>
+                  <a class="inline-flex items-center rounded border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:border-brand-orange hover:text-brand-orange"
+                    [routerLink]="['/contacts', contact.id, 'edit']"
+                    [attr.aria-label]="'Edit details for ' + (contact.displayName || 'contact')">
+                    Edit
                   </a>
                 </td>
               </tr>

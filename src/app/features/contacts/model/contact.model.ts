@@ -1,4 +1,4 @@
-export type ContactType = 'PERSON' | 'COMPANY';
+import { ContactType } from "./contact-type.model";
 
 export interface Address {
   country: string;

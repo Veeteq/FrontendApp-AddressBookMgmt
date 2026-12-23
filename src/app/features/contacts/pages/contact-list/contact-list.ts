@@ -5,6 +5,7 @@ import { catchError, debounceTime, distinctUntilChanged, finalize, map, Observab
 import { ContactService } from '../../../../core/api/contact.service';
 import { ContactItem } from '../../model/contact.model';
 import { ContactsResponse } from '../../model/contacts-response.model';
+import { DeleteConfirmation } from '../../popups/delete-confirmation/delete-confirmation';
 
 type SortDirection = 'ASC' | 'DESC';
 
@@ -25,7 +26,10 @@ interface ContactResult {
 
 @Component({
   selector: 'app-contact-list',
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    DeleteConfirmation
+  ],
   templateUrl: './contact-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,6 +42,10 @@ export class ContactList implements OnInit {
   readonly contacts = signal<ContactItem[]>([]);
   readonly loading = signal<boolean>(false);
   readonly error = signal<string | null>(null);
+
+  readonly contactToDelete = signal<ContactItem | null>(null);
+  readonly deleting = signal(false);
+  readonly deleteError = signal<string | null>(null);
 
   readonly sortColumn = signal<string>('displayName');
   readonly sortDirection = signal<SortDirection>('ASC');
@@ -57,6 +65,8 @@ export class ContactList implements OnInit {
   readonly nextPageDisabled = computed(() =>
       this.loading() || this.searching() || !!this.searchText() || this.currentPage() >= this.totalPages() - 1,
   );
+
+  private deleteTrigger: HTMLButtonElement | null = null;
 
   ngOnInit(): void {
     this.initializeRequests();
@@ -111,6 +121,46 @@ export class ContactList implements OnInit {
 
     this.currentPage.set(0);
     this.loadContacts();
+  }
+
+  openDeleteConfirmation(contact: ContactItem, event: MouseEvent): void {
+    this.deleteTrigger = event.currentTarget as HTMLButtonElement;
+    this.deleteError.set(null);
+    this.contactToDelete.set(contact);
+  }
+
+  confirmDelete(): void {
+    const contact = this.contactToDelete();
+    if (!contact || contact.id == null || this.deleting()) return;
+
+    this.deleting.set(true);
+    this.deleteError.set(null);
+
+    this.contactService.delete(contact.id)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.deleting.set(false)),
+      )
+      .subscribe({
+        next: (() => this.closeDeleteDialog()),
+        error: error => {
+          console.error('Unable to delete contact', error);
+          this.deleteError.set('Unable to delete contact. Please try again.');
+        },
+      });
+  }
+
+  cancelDelete(): void {
+    if (this.deleting()) return;
+    this.closeDeleteDialog();
+  }
+
+  private closeDeleteDialog(): void {
+    this.contactToDelete.set(null);
+    setTimeout(() => {
+      this.deleteTrigger?.focus();
+      this.deleteTrigger = null;
+    });
   }
 
   private initializeRequests(): void {

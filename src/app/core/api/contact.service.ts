@@ -56,7 +56,7 @@ export class ContactService {
     return this.http.put<ContactItem>(`${this.contactsUrl}/${id}`, request);
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete<ContactItem>(`${this.contactsUrl}/${id}`);
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.contactsUrl}/${id}`);
   }
 }

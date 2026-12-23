@@ -12,6 +12,7 @@ import { ContactType } from "../../model/contact-type.model";
 import { ContactItem } from "../../model/contact.model";
 import { extractPostalCodeErrorCode, getPostalCodeErrorMessage } from "../../model/postal-code-error.model";
 import { PostalCodeResponse } from "../../model/postal-code.model";
+import { HttpErrorResponse } from "@angular/common/http";
 
 type ContactField =
   | 'companyName'
@@ -99,6 +100,7 @@ export class ContactForm implements OnInit {
   }
 
   selectType(type: ContactType): void {
+    if (this.editingId() !== null) return;
     this.draft.update((current) => ({
       ...current,
       type,
@@ -112,6 +114,9 @@ export class ContactForm implements OnInit {
       ...current,
       [field]: value,
     }));
+    if (field === 'companyName' || field === 'firstName' || field === 'lastName' || field === 'displayName') {
+      this.clearFieldError(field);
+    }
   }
 
   updateAddress(field: keyof ContactDraft['address'], value: string): void {
@@ -122,6 +127,9 @@ export class ContactForm implements OnInit {
         [field]: value,
       },
     }));
+    if (field === 'country' || field === 'city') {
+      this.clearFieldError(field);
+    }
   }
 
   addTag(): void {
@@ -198,9 +206,8 @@ export class ContactForm implements OnInit {
       },
       error: (error) => {
         const operation = id === null ? 'create' : 'update';
-        console.error('Unable to ${operation} contact', error);
-        const errMsg = error.status === 409 ? 'This contact was modified by another operation. Reload it before saving.' : 'Unable to ${operation} contact. Please try again.';
-        this.submitError.set(errMsg);
+        console.error(`Unable to ${operation} contact`, error);
+        this.submitError.set(this.getSubmitErrorMessage(error, operation));
       },
     });
   }
@@ -211,7 +218,7 @@ export class ContactForm implements OnInit {
     this.streetSuggestionsOpen.set(false);
     this.updateAddress('country', country);
     this.postalCodeData.set(null);    
-    if (country.trim().toLocaleLowerCase('pl-PL') === 'polska') {
+    if (this.isPoland(country)) {
       this.onPostalCodeChange(this.draft().address.postalCode);
     } else {
       this.postalCodeChanges.next('');
@@ -225,7 +232,7 @@ export class ContactForm implements OnInit {
     this.updateAddress('postalCode', postalCode);
     this.postalCodeData.set(null);
     const country = this.draft().address.country.trim();
-    if (country !== 'Polska') {
+    if (!this.isPoland(country)) {
       this.postalCodeChanges.next('');
       return;
     }
@@ -406,7 +413,7 @@ export class ContactForm implements OnInit {
           
           this.draft.set(mapContactToDraft(contact));
           this.version.set(contact.version ?? null);
-          if (contact.address?.country === 'Polska' && contact.address?.postcode) {
+          if (contact.address?.country && this.isPoland(contact.address?.country) && contact.address?.postcode) {
             this.onPostalCodeChange(contact.address.postcode);
           }
         },
@@ -448,5 +455,52 @@ export class ContactForm implements OnInit {
         this.postalCodeData.set(response);
         this.postalCodeLoading.set(false);
       });
+  }
+
+  private getErrorCode(error: unknown): string | null {
+    if (!(error instanceof HttpErrorResponse)) return null;
+    
+    const body = error.error;
+    if (!body || typeof body !== 'object') return null;
+
+    const code = (body as { code?: unknown }).code;
+    return typeof code === 'string' ? code : null;
+  }
+
+  private getSubmitErrorMessage(error: unknown, operation: 'create' | 'update'): string {
+    const code = this.getErrorCode(error);
+
+    switch (code) {
+      case 'CONCURRENT_MODIFICATION':
+        return 'This contact was modified by another operation. Reload it before saving.';
+
+      case 'CONTACT_NOT_FOUND':
+        return 'This contact no longer exists. Return to the contact list.';
+
+      case 'CONTACT_TYPE_CHANGE_NOT_ALLOWED':
+        return 'Changing the contact type is not allowed.';
+
+      case 'VALIDATION_FAILED':
+        return 'Some fields contain invalid values. Please review the form.';
+
+      case 'INVALID_REQUEST_BODY':
+        return 'The contact data could not be processed. Please review the form.';
+
+      default:
+        return `Unable to ${operation} contact. Please try again.`;
+    }
+  }
+
+  private clearFieldError(field: ContactField): void {
+    this.errors.update((current) => {
+      if (!current[field]) return current;
+      const updated = { ...current };
+      delete updated[field];
+      return updated;
+    });
+  }
+
+  private isPoland(country: string): boolean {
+    return country.trim().toLocaleLowerCase('pl-PL') === 'polska';
   }
 }

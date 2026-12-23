@@ -2,7 +2,7 @@
 
 TOKEN=$(cat /root/jenkins/token)
 JENKINS_URL="http://localhost:8080"
-JOB_NAME="FrontendDocumentManager"
+JOB_NAME="FronetendAddressBook"
 
 while read oldrev newrev refname
 do

@@ -6,6 +6,7 @@ import { ContactService } from '../../../../core/api/contact.service';
 import { ContactItem } from '../../model/contact.model';
 import { ContactsResponse } from '../../model/contacts-response.model';
 import { DeleteConfirmation } from '../../popups/delete-confirmation/delete-confirmation';
+import { HttpErrorResponse } from '@angular/common/http';
 
 type SortDirection = 'ASC' | 'DESC';
 
@@ -142,10 +143,13 @@ export class ContactList implements OnInit {
         finalize(() => this.deleting.set(false)),
       )
       .subscribe({
-        next: (() => this.closeDeleteDialog()),
+        next: () => {
+          this.closeDeleteDialog()
+          this.loadContacts();
+        },
         error: error => {
           console.error('Unable to delete contact', error);
-          this.deleteError.set('Unable to delete contact. Please try again.');
+          this.deleteError.set(this.getDeleteErrorMessage(error));
         },
       });
   }
@@ -251,5 +255,19 @@ export class ContactList implements OnInit {
           totalPages: response.totalPages,
         })),
       );
+  }
+
+  private getDeleteErrorMessage(error: unknown): string {
+    if (!(error instanceof HttpErrorResponse)) return 'Unable to delete contact. Please try again.';
+
+    const body = error.error;
+    if (body && typeof body === 'object') {
+      const code = (body as { code?: unknown }).code;
+      if (code === 'CONTACT_CONSTRAINT_VIOLATION') return 'This contact is referenced by existing documents and cannot be deleted.';    
+    }
+    
+    if (error.status === 404) return 'This contact no longer exists. Refresh the contact list.';
+
+    return 'Unable to delete contact. Please try again.';
   }
 }

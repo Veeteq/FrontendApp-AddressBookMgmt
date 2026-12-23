@@ -4,12 +4,12 @@
 ```
 mkdir -p /root/git
 cd /root/git
-git init --bare fnt-authorization-app.git
+git init --bare fnt-addressbook-app.git
 ```
 
 ## Step 2 - Add remote on Windows
 ```
-git remote add vm ssh://root@192.168.56.104/root/git/fnt-authorization-app.git
+git remote add vm ssh://root@192.168.56.104/root/git/fnt-addressbook-app.git
 ```
 
 ## Step 3 - Configure SSH key (if needed)
